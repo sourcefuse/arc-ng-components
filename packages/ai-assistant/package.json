@@ -33,17 +33,17 @@
     "@angular-eslint/eslint-plugin-template": "^22.8.0",
     "@angular-eslint/schematics": "^22.8.0",
     "@angular-eslint/template-parser": "^22.8.0",
-    "@angular/animations": "^22.2.6",
-    "@angular/cdk": "^22.2.6",
-    "@angular/common": "^22.2.6",
-    "@angular/compiler": "^22.2.6",
-    "@angular/core": "^22.2.6",
-    "@angular/elements": "^22.2.6",
-    "@angular/forms": "^22.2.6",
-    "@angular/material": "^22.2.6",
-    "@angular/platform-browser": "^22.2.6",
-    "@angular/platform-browser-dynamic": "^22.2.6",
-    "@angular/router": "^22.2.6",
+    "@angular/animations": "^22.3.4",
+    "@angular/cdk": "^22.3.4",
+    "@angular/common": "^22.3.4",
+    "@angular/compiler": "^22.3.4",
+    "@angular/core": "^22.3.4",
+    "@angular/elements": "^22.3.4",
+    "@angular/forms": "^22.3.4",
+    "@angular/material": "^22.3.4",
+    "@angular/platform-browser": "^22.3.4",
+    "@angular/platform-browser-dynamic": "^22.3.4",
+    "@angular/router": "^22.3.4",
     "deep-chat": "^1.4.11",
     "extended-eventsource": "^1.4.9",
     "rxjs": "~7.8.1",
@@ -55,9 +55,9 @@
     "dist"
   ],
   "devDependencies": {
-    "@angular-devkit/build-angular": "^22.2.6",
-    "@angular/cli": "^22.2.6",
-    "@angular/compiler-cli": "^22.2.6",
+    "@angular-devkit/build-angular": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.4",
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^17.4.4",
     "@semantic-release/changelog": "^7.0.0",
@@ -76,12 +76,12 @@
     "eslint": "^9.39.0",
     "husky": "^8.0.3",
     "jasmine-core": "~4.3.0",
-    "karma": "~6.4.0",
+    "karma": "~6.4.4",
     "karma-chrome-launcher": "~3.1.0",
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.0.0",
-    "ng-packagr": "^22.2.6",
+    "ng-packagr": "^22.3.0",
     "prettier": "^2.7.1",
     "typescript": "~6.0.0"
   },
@@ -93,6 +93,9 @@
   "overrides": {
     "external-editor": {
       "tmp": "^0.2.6"
+    },
+    "@angular-devkit/build-angular": {
+      "http-proxy-middleware@^4.2.0": "^4.2.2"
     }
   }
 }
