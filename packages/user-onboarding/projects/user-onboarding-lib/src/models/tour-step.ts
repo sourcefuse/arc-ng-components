@@ -15,7 +15,7 @@ export interface TourStep {
     element: string | Element;
     on: string;
     type: 'string' | 'function' | 'element';
-    scrollTo: boolean;
+    scrollTo: boolean | ScrollIntoViewOptions;
   };
   classes?: string;
   advanceOn?: {

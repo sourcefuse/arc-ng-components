@@ -107,7 +107,7 @@ export interface TourStep {
     element: string | Element;
     on: string;
     type: 'string' | 'function' | 'element';
-    scrollTo: boolean;
+    scrollTo: boolean | ScrollIntoViewOptions;
   };
   classes?: string;
   advanceOn?: {
@@ -219,7 +219,7 @@ export const TOUR_STEPS: TourStep[] = [
       element: '.example-tour-step2',
       on: 'bottom',
       type: 'string',
-      scrollTo: true,
+      scrollTo: {behavior: 'smooth', block: 'nearest'},
     },
     buttons: [
       {
