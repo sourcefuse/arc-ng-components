@@ -221,12 +221,10 @@ export class TourServiceService {
           });
         });
         this.tour.addSteps(tourInstance.tourSteps);
-        this.waitForElement(
-          tourInstance.tourSteps[0],
-          tourInstance.tourId,
-        ).then(
+        const firstStep = tourInstance.tourSteps[0];
+        this.waitForElement(firstStep, tourInstance.tourId).then(
           element => {
-            if (element) {
+            if (element && firstStep.attachTo?.scrollTo === true) {
               element.scrollIntoView(true);
             }
             this.tour.start();
@@ -349,9 +347,14 @@ export class TourServiceService {
         if (filterFn) {
           tourInstance.tourSteps = filterFn(tourInstance.tourSteps);
         }
-        if (tourInstance.tourSteps[0].attachTo) {
-          tourInstance.tourSteps[0].attachTo.scrollTo = false;
-        }
+        // Shepherd reads scrollTo from the step itself. Keep the tour's
+        // default smooth, centered scrolling when the caller opts in with true.
+        tourInstance.tourSteps = tourInstance.tourSteps.map(step => {
+          const scrollTo = step.attachTo?.scrollTo;
+          return scrollTo === undefined || scrollTo === true
+            ? step
+            : {...step, scrollTo};
+        });
         // Fixed: Added null check for inputs parameter
         this.checkComponents(tourInstance, inputs ?? {}).then(() => {
           // Fixed: Added null check for props parameter
