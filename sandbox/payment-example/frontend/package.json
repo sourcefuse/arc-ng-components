@@ -36,6 +36,7 @@
     ]
   },
   "overrides": {
+    "domutils": "^4.1.0",
     "node-fetch": "^2.7.0",
     "svgo": {
       ".": "^2.8.4",
